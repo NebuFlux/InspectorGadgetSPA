@@ -4,18 +4,8 @@ const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 
-// Routers
-const indexRouter = require('./app_server/routes/index');
-const travelRouter = require('./app_server/routes/travel');
-const aboutRouter = require('./app_server/routes/about');
-const contactRouter = require('./app_server/routes/contact');
-const mealsRouter = require('./app_server/routes/meals');
-const newsRouter = require('./app_server/routes/news');
-const roomsRouter = require('./app_server/routes/rooms');
-const usersRouter = require('./app_server/routes/users');
+// Router
 const apiRouter = require('./app_api/routes/index');
-// handlebars templates
-const handlebars = require('hbs');
 
 // Wire in authentication module
 const passport = require('passport');
@@ -28,19 +18,6 @@ require('./app_api/models/db');
 require('dotenv').config();
 
 const app = express();
-
-// view engine setup
-app.set('views', path.join(__dirname, 'app_server', 'views'));
-
-// register handlebars partials (https://www.npmjs.com/package/hbs)
-handlebars.registerPartials(__dirname + '/app_server/views/partials');
-
-// register helper for handlebar conditional rendering
-handlebars.registerHelper('eq', function(a,b){
-  return a == b;
-});
-
-app.set('view engine', 'hbs');
 
 app.use(logger('dev'));
 app.use(express.json());
@@ -64,16 +41,6 @@ app.use((err, req, res, next) => {
   }
 });
 
-// wire up routers->controllers
-app.use('/', indexRouter);
-app.use('/index', indexRouter);
-app.use('/travel', travelRouter);
-app.use('/about', aboutRouter);
-app.use('/contact', contactRouter);
-app.use('/meals', mealsRouter);
-app.use('/news', newsRouter);
-app.use('/rooms', roomsRouter);
-app.use('/users', usersRouter);
 app.use('/api', apiRouter);
 
 // Use static router last
