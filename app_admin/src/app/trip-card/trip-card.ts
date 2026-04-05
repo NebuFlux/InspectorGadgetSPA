@@ -1,7 +1,7 @@
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { Component, OnInit, Input } from '@angular/core';
 import { Router } from '@angular/router';
-import { Trip } from '../models/trip';
+import { Trip } from '../models/alert';
 import { TripData } from '../services/trip-data';
 import { Authentication } from '../services/authentication';
 

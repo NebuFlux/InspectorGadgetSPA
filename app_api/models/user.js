@@ -1,20 +1,11 @@
 const mongoose = require('mongoose');
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
+const passportLocalMongoose = require('passport-local-mongoose');
 
-const userSchema = new mongoose.Schema({
-    email: {
-        type: String,
-        unique: true,
-        required: true
-    },
-    name: {
-        type: String,
-        required: true
-    },
-    hash: String,
-    salt: String
-});
+const userSchema = new mongoose.Schema({});
+
+userSchema.plugin(passportLocalMongoose);
 
 // Method to set password
 userSchema.methods.setPassword = function (password) {
@@ -34,7 +25,6 @@ userSchema.methods.generateJWT = function() {
     return jwt.sign(
         {   // Payload for JWT
             _id: this._id,
-            email: this.email,
             name: this.name,
         },
         process.env.JWT_SECRET, // Secret key for signing the JWT

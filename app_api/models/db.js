@@ -1,17 +1,19 @@
 const mongoose = require('mongoose');
-const host = process.env.DB_HOST || '127.0.0.1';
-const dbURI = `mongodb://${host}/travlr`;
+const dbURI = process.env.MONGO_URI;
 const readLine = require('readline');
 
 // Build connection string and set connection tiemout.
 // timeout in milliseconds
-const connect = () => {
-   setTimeout(() => mongoose.connect(dbURI, {}), 1000);
+const connect = async () => {
+   await mongoose.connect(dbURI, {
+    socketTimeoutMS: 1000,
+    maxPoolSize: 2
+   })
 }
 
 // Monitor connection
 mongoose.connection.on('connected', () => {
-    console.log(`Mongoose connected to ${dbURI}`);
+    console.log(`Mongoose connected to database`);
 });
 
 mongoose.connection.on('error', err => {
@@ -23,21 +25,10 @@ mongoose.connection.on('disconnected', () => {
 });
 
 
-// Windows specific listener
-if(process.platform === 'win32'){
-    const rl = readLine.createInterface ({
-        input: process.stdin,
-        output: process.stdout
-    });
-    rl.on ('SIGINT', ()=> {
-        process.emit ("SIGINT");
-    });
-}
-
 // Configure gracefulShutdown
 const gracefulShutdown = (msg) => {
     mongoose.connection.close( () => {
-        console.log('Mongoose disconnected through ${msg}');
+        console.log(`Mongoose disconnected through ${msg}`);
     });
 };
 
@@ -65,5 +56,5 @@ process.on('SIGTERM', () => {
 connect();
 
 // import Mongoose schema
-require('./travlr');
+require('./alert');
 module.exports = mongoose;

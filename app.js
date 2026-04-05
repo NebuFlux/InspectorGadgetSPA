@@ -1,8 +1,9 @@
 const createError = require('http-errors');
 const express = require('express');
-const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
+// Wire up environment secrets
+require('dotenv').config();
 
 // Router
 const apiRouter = require('./app_api/routes/index');
@@ -14,8 +15,6 @@ require('./app_api/config/passport');
 // Database
 require('./app_api/models/db');
 
-// Wire up secret for JWT
-require('dotenv').config();
 
 const app = express();
 
@@ -23,15 +22,18 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+// Initialize Passport for authentication
+app.use(passport.initialize());
 
 // Enable CORS
 app.use('/api', (req, res, next) => {
-  res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
+  res.header('Access-Control-Allow-Origin', process.env.ANGULAR);
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
   res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
   next();
 });
 
+app.use('/api', apiRouter);
 
 // Catch unauthorized error and create 401
 app.use((err, req, res, next) => {
@@ -40,15 +42,6 @@ app.use((err, req, res, next) => {
       .json({"message": err.name + ": " + err.message});
   }
 });
-
-app.use('/api', apiRouter);
-
-// Use static router last
-app.use(express.static(path.join(__dirname, 'public')));
-
-// Initialize Passport for authentication
-app.use(passport.initialize());
-
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

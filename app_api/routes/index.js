@@ -3,60 +3,29 @@ const router = express.Router();
 const jwt = require('jsonwebtoken'); // Enable JSON Web Tokens
 
 // import controllers to route
-const tripsController = require("../controllers/trips");
-const roomsController = require("../controllers/rooms");
-const newsController = require("../controllers/news");
-const mealsController = require("../controllers/meals");
-const homeController = require("../controllers/home");
-const contactController = require("../controllers/contact");
-const aboutController = require("../controllers/about");
+const alertsController = require("../controllers/alerts");
 const authController = require("../controllers/authentication");
 
 // define routes for authentication
 router.route("/register").post(authController.register);
 router.route("/login").post(authController.login);
 
-// define route for our trips endpoint
+// define route for our alerts endpoint
 router
-    .route("/trips")
-    .get(tripsController.tripsList) // GET Method routes tripList
-    .post(authenticateJWT, tripsController.tripsAddTrip); // POST Method Adds a Trip
+    .route("/alerts")
+    .get(authenticateJWT, alertsController.alertsList) // GET Method routes alertList
+    .post(authenticatePi, alertsController.alertsAddAlerts); // POST Method Adds a Alert
 
-// GET Method routes TripsFindByCode: @param - code
+// Get method for Heartbeat
+router.route("/heartbeat")
+    .get(authenticatePi, alertsController.heartBeat)
+
+// GET Method routes AlertsFindById: @param - code
 router
-    .route('/trips/:tripCode')
-    .get(tripsController.tripsFindByCode)
-    .put(authenticateJWT, tripsController.tripsUpdateTrip) // PUT method routes tripsUpdateTrip- requires parameter
-    .delete(authenticateJWT, tripsController.tripsDeleteTrip); // Delete trip
+    .route('/alerts/:alertId')
+    .get(alertsController.alertsFindByID)
+    .delete(authenticateJWT, alertsController.alertsDeleteAlert); // Delete alert
 
-// route for rooms endpoint
-router.route('/rooms')
-    .get(roomsController.roomList);
-
-// GET Method routes RoomsFindByCode: @param-code
-router
-    .route('/rooms/:roomCode')
-    .get(roomsController.roomsFindByCode);
-
-// route news data endpoint
-router.route('/news').get(newsController.newsData);
-
-// route meals data endpoints
-router.route('/meals').get(mealsController.mealsList);
-
-router
-    .route('/meals/:mealCode')
-    .get(mealsController.mealFindByCode);
-
-// route home data endpoint
-router.route('/').get(homeController.homeData);
-router.route('/home').get(homeController.homeData);
-
-// route contact data endpoint
-router.route('/contact').get(contactController.contactData);
-
-// route about data endpoint
-router.route('/about').get(aboutController.aboutData);
 
 // route index
 module.exports = router;
@@ -93,9 +62,43 @@ function authenticateJWT(req, res, next) {
 
     const verified = jwt.verify(token, process.env.JWT_SECRET, (err, verified) => {
         if (err) {
-            return res.sendStatus(401).json('Token Validation Error!');
+            return res.status(401).json('Token Validation Error!');
         }
         req.auth = verified; // Set the auth parameter to the decoded object
     });
+    next(); // We need to continue or this will hang forever.
+}
+
+// Method to authenticate our JWT
+function authenticatePi(req, res, next) {
+    // console.log('In Middleware');
+
+    const authHeader = req.headers['authorization'];
+    // console.log('Auth Header: ' + authHeader);
+
+    if (authHeader == null) {
+        return res.status(401).json({message: 'auth Header Required but NOT PRESENT!'});
+    }
+
+    let headers = authHeader.split(' ');
+    if(headers.length < 1) {
+        return res.status(501).json({message: 'Not enough tokens in Auth Header: ' + headers.length});
+    }
+
+    const secret = authHeader.split(' ')[1];
+    // console.log('secret: ' + secret);
+
+    if(secret == null) {
+        console.log('Null Bearer Secret');
+        return res.status(401).json({message: 'Null Bearer Secret'});
+    }
+
+    // console.log(process.env.API_KEY);
+    // console.log(secret.decode(token));
+
+    const verified = process.env.API_KEY == secret;
+    if(!verified){
+        return res.status(401).json({message: 'Wrong Bearer Secret'});
+    }
     next(); // We need to continue or this will hang forever.
 }

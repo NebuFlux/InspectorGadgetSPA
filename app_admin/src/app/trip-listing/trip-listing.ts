@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Trip } from '../models/trip';
+import { Trip } from '../models/alert';
 import { TripData } from '../services/trip-data'
 import { TripCard } from '../trip-card/trip-card';
 import { Router } from '@angular/router';
