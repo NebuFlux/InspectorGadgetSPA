@@ -1,14 +1,26 @@
 const express = require("express");
 const router = express.Router();
 const jwt = require('jsonwebtoken'); // Enable JSON Web Tokens
+const body = require('express-validator');
 
 // import controllers to route
 const alertsController = require("../controllers/alerts");
 const authController = require("../controllers/authentication");
 
-// define routes for authentication
-router.route("/register").post(authController.register);
-router.route("/login").post(authController.login);
+// create validation rules
+const validateParam = (param) => body(param).notEmpty().isString().trim()
+
+// define routes for authentication with validation
+router.route("/register")
+        .post(
+            validateParam("username"), 
+            validateParam("password"),
+            authController.register);
+router.route("/login")
+        .post(
+            validateParam("username"), 
+            validateParam("password"),
+            authController.login);
 
 // define route for our alerts endpoint
 router
@@ -82,7 +94,7 @@ function authenticatePi(req, res, next) {
 
     let headers = authHeader.split(' ');
     if(headers.length < 1) {
-        return res.status(501).json({message: 'Not enough tokens in Auth Header: ' + headers.length});
+        return res.status(400).json({message: 'Not enough tokens in Auth Header: ' + headers.length});
     }
 
     const secret = authHeader.split(' ')[1];

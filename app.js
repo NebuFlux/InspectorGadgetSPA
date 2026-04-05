@@ -27,7 +27,7 @@ app.use(passport.initialize());
 
 // Enable CORS
 app.use('/api', (req, res, next) => {
-  res.header('Access-Control-Allow-Origin', process.env.ANGULAR);
+  res.header('Access-Control-Allow-Origin', process.env.ALLOWED_ORIGINS);
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
   res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
   next();
@@ -41,6 +41,8 @@ app.use((err, req, res, next) => {
     res.status(401)
       .json({"message": err.name + ": " + err.message});
   }
+
+  next(err);
 });
 
 // catch 404 and forward to error handler
@@ -56,7 +58,7 @@ app.use(function(err, req, res, next) {
 
   // render the error page
   res.status(err.status || 500);
-  res.render('error');
+  res.json({"message": err.message});
 });
 
 module.exports = app;

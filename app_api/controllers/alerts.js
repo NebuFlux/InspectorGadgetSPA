@@ -6,18 +6,24 @@ const Model = mongoose.model('alert');
 // Response forces HTML status code and JSON 
 // message to the requiresting client
 const alertsList = async(req, res) => {
-    const q = await Model
+
+    try{
+        const q = await Model
         .find() // return 10 records per page. 
         .exec();
 
         // Uncomment to show query results on console
         // console.log(q);
 
-    if(!q)
-    {   // Database returned no data
-        return res.status(404).json({message: "No Alerts found!"});
-    } else { //Return result list
-        return res.status(200).json(q);    
+        if(!q)
+        {   // Database returned no data
+            return res.status(404).json({message: "No Alerts found!"});
+        } else { //Return result list
+            return res.status(200).json(q);    
+        }
+    } catch (err){
+        return res.status(err.status || 400)
+                .json({"message": err.message});
     }
 };
 
@@ -56,10 +62,6 @@ const alertsAddAlerts = async(req, res) => {
 
     try{
     const q = await Model.insertMany(newAlerts);
-    } catch (err) {
-        return res.status(400).json({message: err.message});
-    }
-
     if(!q){
         // Database returned no data
         return res
@@ -70,6 +72,11 @@ const alertsAddAlerts = async(req, res) => {
             .status(201)
             .json(q);
     }
+    } catch (err) {
+        return res.status(400).json({message: err.message});
+    }
+
+    
 }
 
 

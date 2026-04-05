@@ -1,14 +1,15 @@
 const passport = require('passport');
 const User = require('../models/user');
+const validationResult = require('express-validator');
 
 const register = async(req, res) => {
-    // Validate message to insure all parameters are present
-    if (!req.body.username || !req.body.password) {
-        return res
-            .status(400)
-            .json({"message": "ALL fields required"});
-    }
 
+    // Check validationResults
+    const result = validationResult(req);
+    if (!result.isEmpty()){
+        return res.status(401).json({"message": result.message, "type": result.type});
+    }
+    
     try{
         const user = await User.register(new User({username: req.body.username}), req.body.password);
         token = user.generateJWT();
@@ -20,11 +21,11 @@ const register = async(req, res) => {
 };
 
 const login = async (req, res) => {
-    // Validate message to ensure that username and password are present.
-    if(!req.body.username|| !req.body.password) {
-        return res
-            .status(400)
-            .json({"message": "All fields required"});
+
+    // Check validationResults
+    const result = validationResult(req);
+    if (!result.isEmpty()){
+        return res.status(401).json({"message": result.message, "type": result.type});
     }
 
     // Delegate authentication to passport module
