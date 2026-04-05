@@ -8,22 +8,61 @@ const Model = mongoose.model('alert');
 const alertsList = async(req, res) => {
 
     try{
-        const q = await Model
-        .find() // return 10 records per page. 
-        .exec();
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 25;
+        const sort = req.query.sort || 'reported';
+        const order = req.query.order == 'asc' ? 1 : -1;
+        const category = req.query.category;
+        const search = req.query.search;
+        const from = req.query.from;
+        const to = req.query.to;
 
-        // Uncomment to show query results on console
-        // console.log(q);
-
-        if(!q)
-        {   // Database returned no data
-            return res.status(404).json({message: "No Alerts found!"});
-        } else { //Return result list
-            return res.status(200).json(q);    
+        const pipeline = [];
+        
+        const match = {};
+        if (category) match.category = category;
+        if (search) {
+            match.$or = [
+                { source: {$regex: search, $options: 'i'}},
+                { destination: { $regex: search, $options: 'i'}}
+            ];
         }
+        if (from || to) {
+            if (from) match.reported.$get = new Date(from);
+            if (to) match.reported.$lte = new Date(to);
+        }
+
+        if (Object.keys(match).length > 0){
+            pipeline.push({$match: match});
+        }
+
+        pipeline.push({
+            $facet: {
+                metadata: [{$count: 'total' }],
+                alerts: [
+                    { $sort: { [sort]: order}},
+                    { $skip: (page-1) * limit },
+                    { $limit: limit }
+                ]
+            }
+        });
+
+        const [result] = await Model.aggregate(pipeline);
+        const total = result.metadata[0]?.total || 0;
+        
+        // Uncomment to show query results on console
+        // console.log(result);
+
+        return res.status(200).json({
+            alerts: result.alerts,
+            total,
+            page,
+            limit,
+            pages: Math.ceil(total/limit)
+        });
     } catch (err){
         return res.status(err.status || 400)
-                .json({"message": err.message});
+                .json({message: err.message});
     }
 };
 

@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { TripData } from './trip-data';
+import { AlertData } from './alert-data';
 
-describe('TripData', () => {
-  let service: TripData;
+describe('AlertData', () => {
+  let service: AlertData;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(TripData);
+    service = TestBed.inject(AlertData);
   });
 
   it('should be created', () => {

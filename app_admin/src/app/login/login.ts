@@ -18,7 +18,6 @@ export class Login {
 
   credentials= {
     name: '',
-    email: '',
     password: ''
   }
 
@@ -33,8 +32,7 @@ export class Login {
 
   public onLoginSubmit(): void {
     this.formError = '';
-    if (!this.credentials.email || !this.credentials.password ||
-        !this.credentials.name){
+    if (!this.credentials.name || !this.credentials.password){
           this.formError = 'All fields are required, please try again';
           this.router.navigateByUrl('#'); // Return to login page
         } else {
@@ -44,8 +42,7 @@ export class Login {
 
   private doLogin(): void {
     let newUser = {
-      name: this.credentials.name,
-      email: this.credentials.email
+      username: this.credentials.name,
     } as User;
 
     //console.log('LoginComponent::doLogin');

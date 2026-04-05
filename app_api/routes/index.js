@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const jwt = require('jsonwebtoken'); // Enable JSON Web Tokens
-const body = require('express-validator');
+const {body} = require('express-validator');
 
 // import controllers to route
 const alertsController = require("../controllers/alerts");
@@ -10,7 +10,7 @@ const authController = require("../controllers/authentication");
 // create validation rules
 const validateParam = (param) => body(param).notEmpty().isString().trim()
 
-// define routes for authentication with validation
+// define routes for user authentication and logout with validation
 router.route("/register")
         .post(
             validateParam("username"), 
@@ -21,6 +21,7 @@ router.route("/login")
             validateParam("username"), 
             validateParam("password"),
             authController.login);
+router.route("/logout").post(authController.logout);
 
 // define route for our alerts endpoint
 router
@@ -47,38 +48,23 @@ module.exports = router;
 function authenticateJWT(req, res, next) {
     // console.log('In Middleware');
 
-    const authHeader = req.headers['authorization'];
-    // console.log('Auth Header: ' + authHeader);
+    const token = req.cookies.token;
 
-    if (authHeader == null) {
-        console.log('auth Header Required but NOT PRESENT!');
-        return res.sendStatus(401);
-    }
-
-    let headers = authHeader.split(' ');
-    if(headers.length < 1) {
-        console.log('Not enough tokens in Auth Header: ' + headers.length);
-        return res.sendStatus(501);
-    }
-
-    const token = authHeader.split(' ')[1];
-    // console.log('Token: ' + token);
-
-    if(token == null) {
-        console.log('Null Bearer Token');
+    if(!token) {
         return res.sendStatus(401);
     }
 
     // console.log(process.env.JWT_SECRET);
     // console.log(jwt.decode(token));
 
-    const verified = jwt.verify(token, process.env.JWT_SECRET, (err, verified) => {
+   jwt.verify(token, process.env.JWT_SECRET, (err, verified) => {
         if (err) {
             return res.status(401).json('Token Validation Error!');
         }
         req.auth = verified; // Set the auth parameter to the decoded object
+        next();
     });
-    next(); // We need to continue or this will hang forever.
+   
 }
 
 // Method to authenticate our JWT

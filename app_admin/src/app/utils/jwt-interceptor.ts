@@ -4,22 +4,10 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Authentication } from '../services/authentication';
 
-export const jwtInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next: HttpHandlerFn): Observable<HttpEvent<any>> => {
-  const authenticationService = inject(Authentication);
-
-  // console.log('Interceptor::URL' + request.url);
-  const isAuthAPI = req.url.startsWith('login') || req.url.startsWith('register');
-
-  if(authenticationService.isLoggedIn() && !isAuthAPI){
-    let token = authenticationService.getToken();
-    // console.log(token);
-    const authReq = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}`
-      }
-    });
-    return next(authReq);
-  }
+export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   
-  return next(req);
+  const authReq = req.clone({
+    withCredentials: true
+  });
+  return next(authReq);
 };

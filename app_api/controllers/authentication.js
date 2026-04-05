@@ -1,6 +1,6 @@
 const passport = require('passport');
 const User = require('../models/user');
-const validationResult = require('express-validator');
+const {validationResult} = require('express-validator');
 
 const register = async(req, res) => {
 
@@ -9,11 +9,17 @@ const register = async(req, res) => {
     if (!result.isEmpty()){
         return res.status(401).json({"message": result.message, "type": result.type});
     }
-    
+
     try{
         const user = await User.register(new User({username: req.body.username}), req.body.password);
         token = user.generateJWT();
-        return res.status(200).json({token});
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: 'strict',
+            maxAge: 60*60*1000
+        });
+        return res.status(200).json({ username: user.username });
         
     } catch (err){
         return res.status(409).json({"message": err.message});
@@ -39,9 +45,16 @@ const login = async (req, res) => {
 
         if (user) { // Auth succeeded - generate JWT and return to caller
             const token = user.generateJWT();
+            res.cookie('token', token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: 'strict',
+            maxAge: 60*60*1000
+            });
+            
             return res
                 .status(200)
-                .json({token});
+                .json({ username: user.username, expire: token_expiry});
         } else { // Auth failed return error
             res
             .status(401)
@@ -50,7 +63,13 @@ const login = async (req, res) => {
     }) (req, res);
 };
 
+const logout = (req, res) => {
+    res.clearCookie('token');
+    return res.status(200).json({message: "Logged out"});
+}
+
 module.exports = {
     register, 
+    logout,
     login
 };

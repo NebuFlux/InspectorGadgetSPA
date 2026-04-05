@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -18,8 +19,9 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "assets": ["public/favicon.ico", "src/assets"],
+            "assets": ["src/public/favicon.ico", "src/assets"],
             "styles": [
+              "src/custom-theme.scss",
               "src/assets/css/styles.css"
             ]
           },

@@ -1,0 +1,84 @@
+<!-- <pre>{{ alerts | json }}</pre> -->
+
+<div class="container">
+
+  <div class="filters">
+    <mat-form-field>
+      <mat-label>Search IP</mat-label>
+      <input matInput [(ngModel)]="search" (keyup.enter)="onSearch()">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="category" (selectionChange)="onCategoryChange()">
+        <mat-option value="">All</mat-option>
+        <mat-option value="DoS">DoS</mat-option>
+        <mat-option value="DDoS">DDoS</mat-option>
+        <mat-option value="Port Scan">Port Scan</mat-option>
+        <mat-option value="Brute Force">Brute Force</mat-option>
+        <mat-option value="Web Attack">Web Attack</mat-option>
+        <mat-option value="Bot">Bot</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>From</mat-label>
+      <input matInput [matDatepicker]="fromPicker" [(ngModel)]="from" (dateChange)="onSearch()">
+      <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>To</mat-label>
+      <input matInput [matDatepicker]="toPicker" [(ngModel)]="to" (dateChange)="onSearch()">
+      <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+
+  </div>
+
+  <table mat-table [dataSource]="alerts" matSort (matSortChange)="onSortChange($event)">
+
+    <ng-container matColumnDef="source">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Source</th>
+      <td mat-cell *matCellDef="let alert">{{ alert.source }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="source_port">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Src Port</th>
+      <td mat-cell *matCellDef="let alert">{{ alert.source_port }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="destination">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Destination</th>
+      <td mat-cell *matCellDef="let alert">{{ alert.destination }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="destination_port">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Dst Port</th>
+      <td mat-cell *matCellDef="let alert">{{ alert.destination_port }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Category</th>
+      <td mat-cell *matCellDef="let alert">{{ alert.category }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="reported">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Reported</th>
+      <td mat-cell *matCellDef="let alert">{{ alert.reported | date:'short' }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator
+    [length]="total"
+    [pageSize]="limit"
+    [pageSizeOptions]="[10, 25, 50, 100]"
+    (page)="onPageChange($event)">
+  </mat-paginator>
+
+</div>
+
