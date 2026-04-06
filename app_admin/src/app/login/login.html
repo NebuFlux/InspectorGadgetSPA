@@ -1,8 +1,11 @@
-<div class="row">
+<div class="row my-5 mx-15 justify-content-center align-items-center">
+<h2>Welcome to the alert page for Inspector Gadget! Please login or signup below to view alerts from my Raspberry Pi IDS</h2>
+</div>
+<div class="row justify-content-center align-items-center">
     <div class="col-12 col-md-8 mx-auto">
-        <h2>Welcome to the alert page for Inspector Gadget! Please login or signup below to view alerts from my Raspberry Pi IDS</h2>
+        
         @if(!isSignupView){
-        <form (ngSubmit)="onLoginSubmit()">
+        <form [formGroup]="loginForm" (ngSubmit)="doLogin()">
             @if(formError){
             <div role="alert" class="alert alert-danger">
                 {{ formError }}
@@ -11,12 +14,12 @@
             <div class="mb-3">
                 <label for="username" class="form-label">Name</label>
                 <input type="text" class="form-control" id="username" name="username" placeholder="Enter Name"
-                    [(ngModel)]="loginForm.controls['username'].value">
+                    formControlName="username">
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <input type="password" class="form-control" id="password" name="password"
-                    placeholder="e.g 12+ alphanumerics" [(ngModel)]="loginForm.controls['password'].value">
+                    placeholder="e.g 12+ alphanumerics" formControlName="password">
             </div>
             <div class="row gx-5">
                 <button type="submit" role="button" class="bt btn-primary">Sign In!</button>
@@ -25,7 +28,7 @@
         </form>
         }
         @if(isSignupView){
-        <form (ngSubmit)="onLoginSubmit()">
+        <form [formGroup]="signupForm"  (ngSubmit)="doSignup()">
             @if(formError){
             <div role="alert" class="alert alert-danger">
                 {{ formError }}
@@ -34,17 +37,17 @@
             <div class="mb-3">
                 <label for="username" class="form-label">Name</label>
                 <input type="text" class="form-control" id="username" name="username" placeholder="Enter Name"
-                    [(ngModel)]="loginForm.controls['username'].value">
+                    formControlName="username">
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <input type="password" class="form-control" id="password" name="password"
-                    placeholder="e.g 12+ alphanumerics" [(ngModel)]="loginForm.controls['password'].value">
+                    placeholder="e.g 12+ alphanumerics" formControlName="password">
             </div>
             <div class="mb-3">
                 <label for="verifypwd" class="form-label">Verify Password</label>
                 <input type="verifypwd" class="form-control" id="verifypwd" name="verifypwd"
-                    placeholder="e.g 12+ alphanumerics" [(ngModel)]="loginForm.controls['verifypwd'].value">
+                    placeholder="e.g 12+ alphanumerics" formControlName="verifypwd">
             </div>
             <div class="row gx-5">
                 <button type="submit" role="button" class="bt btn-primary">Sign Up!</button>

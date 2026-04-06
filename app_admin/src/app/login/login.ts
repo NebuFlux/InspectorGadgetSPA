@@ -44,7 +44,7 @@ export class Login {
 
   }
 
-  private doLogin(): void {
+  doLogin(): void {
     if (this.loginForm.invalid){
       alert('Please fill out all fields correctly');
       return;
@@ -67,7 +67,7 @@ export class Login {
       });
   }
 
-  private doSignup(): void{
+  doSignup(): void{
     if(this.signupForm.invalid){
       alert('Please fill out all fields correctly');
       return;
