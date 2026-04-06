@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { User } from '../models/user';
 import { AuthResponse } from '../models/auth-response';
 import { AlertData } from './alert-data';
+import { tap, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -38,9 +39,9 @@ export class Authentication {
   // Login method leveraging login method in alertData service
   // AlertData method returns an observable, we subscribe to result
   // only process when the Observable condition is satisfied
-  public login(user: User, passwd: string) : void {
-    this.alertData.login(user,passwd)
-      .subscribe({
+  public login(user: User, passwd: string) : Observable<AuthResponse> {
+    return this.alertData.login(user,passwd)
+      .pipe(tap({
         next: (value: any) => {
           if(value){
             //console.log(value);
@@ -52,15 +53,15 @@ export class Authentication {
         error: (error: any) => {
           console.log('Error: ' + error);
         }
-      })
+      }))
   }
 
   // Register method leveraging register method in alertData service
   // NOTE: nearly identical to login method, API logs a new user in
   // immediately upon registration
-  public register(user: User, passwd: string) : void {
-    this.alertData.register(user, passwd)
-      .subscribe({
+  public register(user: User, passwd: string) : Observable<AuthResponse> {
+    return this.alertData.register(user, passwd)
+      .pipe(tap({
         next: (value: any) => {
           if(value){
             console.log(value);
@@ -72,6 +73,6 @@ export class Authentication {
         error: (error: any) => {
           console.log('Error: ' + error);
         }
-      })
+      }))
   }
 }

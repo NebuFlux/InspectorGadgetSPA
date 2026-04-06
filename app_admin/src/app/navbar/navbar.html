@@ -11,15 +11,10 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
         <div class="navbar-nav">
-            <a class="nav-link active" routerLink="">Trips<span class="visually-hidden">(current)</span></a>
+            <a class="nav-link active" routerLink="">Inspector Gadget Alerts</a>
         </div>
     </div>
     <div class="navbar-end me-5 h4">
-    @if(!isLoggedIn()){
-        <a class="nav-item" routerLink="login">
-            <span class="has-icon-left">Log In</span>
-        </a>
-    }
     @if(isLoggedIn()){
         <a class="nav-item active" (click)="onLogout()">
             <span class="has-icon-left">Log Out</span>

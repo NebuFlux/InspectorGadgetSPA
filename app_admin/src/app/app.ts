@@ -11,5 +11,5 @@ import { Navbar } from './navbar/navbar';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Travlr Getaways Admin!');
+  protected readonly title = signal('Inspector Gadget Alerts');
 }
