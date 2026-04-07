@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "travlr-admin": {
+    "inspector-gadget-admin": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -44,19 +44,28 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
-              "buildTarget": "travlr-admin:build:production"
+              "buildTarget": "inspector-gadget-admin:build:production"
             },
             "development": {
-              "buildTarget": "travlr-admin:build:development"
+              "buildTarget": "inspector-gadget-admin:build:development"
             }
           },
           "defaultConfiguration": "development"

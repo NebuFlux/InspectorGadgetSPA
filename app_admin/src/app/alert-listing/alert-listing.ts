@@ -12,6 +12,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { Alert } from '../models/alert';
 import { AlertData } from '../services/alert-data';
 import { Authentication } from '../services/authentication';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-alert-listing',
@@ -43,13 +44,20 @@ export class AlertListing implements OnInit {
   to?:  Date;
   displayedColumns = ['source', 'source_port', 'destination', 'destination_port', 'category', 'reported'];
 
+
   constructor(
+    private router: Router,
     private alertData: AlertData,
     private authenticationService: Authentication
   ) {}
 
   ngOnInit(): void {
+    if (!this.authenticationService.isLoggedIn()){
+      // Redict to Login page if not logged in
+      this.router.navigate(['/login']);
+    } else{
     this.loadAlerts();
+    }
   }
 
   loadAlerts(): void {

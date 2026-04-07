@@ -30,11 +30,6 @@ export class Login {
   public formError: string='';
   submitted = false;
 
-  credentials= {
-    name: '',
-    password: ''
-  }
-
   constructor(
     private router: Router,
     private authenticationService: Authentication

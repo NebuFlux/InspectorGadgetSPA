@@ -47,7 +47,7 @@ export class Authentication {
             //console.log(value);
             this.authResp = value;
             sessionStorage.setItem('username', value.username);
-            sessionStorage.setItem('token_expiry', value.expiry);
+            sessionStorage.setItem('token_expiry', value.expire);
           }
         },
         error: (error: any) => {
@@ -67,7 +67,7 @@ export class Authentication {
             console.log(value);
             this.authResp = value;
             sessionStorage.setItem('username', value.username);
-            sessionStorage.setItem('token_expiry', value.expiry);
+            sessionStorage.setItem('token_expiry', value.expire);
           }
         },
         error: (error: any) => {

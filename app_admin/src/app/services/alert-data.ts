@@ -1,21 +1,22 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Alert } from '../models/alert';
 import { User } from '../models/user';
 import { AuthResponse } from '../models/auth-response';
+import { environment } from '../../environments/environment';
 
 
 @Injectable({
   providedIn: 'root',
 })
 export class AlertData {
-  
+
   constructor(
     private http: HttpClient
   ) {}
-  baseURL = '/api';
-  url = '/api/alerts';
+  baseURL = environment.apiBaseUrl;
+  url = `${environment.apiBaseUrl}/alerts`;
 
   // Call to our /login endpoint, returns JWT
   login(user: User, passwd: string) : Observable<AuthResponse> {
@@ -66,15 +67,7 @@ Observable<AuthResponse> {
     return this.http.get(this.url, { params: httpParams });
   }
 
-  getAlert(alertCode: string) : Observable<Alert[]> {
-    return this.http.get<Alert[]>(this.url + '/' + alertCode);
-  }
-
-  deleteAlert(alertCode: string) : Observable<Alert>{
-    return this.http.delete<Alert>(this.url + '/' + alertCode);
-  }
-
   logout(): Observable<any> {
-    return this.http.post('/api/logout', {});
+    return this.http.post(`${this.baseURL}/logout`, {});
   }
 }
