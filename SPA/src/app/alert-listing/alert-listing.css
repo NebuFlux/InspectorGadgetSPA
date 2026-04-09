@@ -1,0 +1,25 @@
+:host .container{
+    background: Cornsilk;
+}
+
+.table{
+    background: Cornsilk;
+}
+
+.paginator{
+    background: Cornsilk;
+}
+
+.mat-mdc-cell{
+    background-color: Cornsilk;
+}
+
+
+.filters {
+    display: flex;
+    padding-top: 15px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}

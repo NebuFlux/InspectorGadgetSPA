@@ -28,7 +28,8 @@ const alertsList = async(req, res) => {
             ];
         }
         if (from || to) {
-            if (from) match.reported.$get = new Date(from);
+            match.reported = {};
+            if (from) match.reported.$gte = new Date(from);
             if (to) match.reported.$lte = new Date(to);
         }
 

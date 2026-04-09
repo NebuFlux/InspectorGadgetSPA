@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg rounded-3">
     <a class="navbar-brand" href="#"><img
         src="/assets/images/logo.png" class="logo-img"></a>
     <button class="navbar-toggler" type="button" 
@@ -11,13 +11,13 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
         <div class="navbar-nav">
-            <a class="nav-link active" routerLink="">Inspector Gadget Alerts</a>
+            <a class="nav-link active text-light fs-4" routerLink="">Inspector Gadget Alerts</a>
         </div>
     </div>
     <div class="navbar-end me-5 h4">
     @if(isLoggedIn()){
-        <a class="nav-item active" (click)="onLogout()">
-            <span class="has-icon-left">Log Out</span>
+        <a class="nav-item active" (click)="onLogout()" href="#">
+            <button class="log_out has-icon-left fw-bold rounded-3 border-0">Log Out</button>
         </a>    
     }
     </div>

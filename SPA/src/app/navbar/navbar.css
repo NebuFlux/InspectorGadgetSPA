@@ -1,0 +1,16 @@
+.logo-img {
+    max-height: 100px; 
+    width: auto; 
+}
+
+:host .navbar {
+    background: CadetBlue;
+}
+
+.log_out {
+    color: crimson;
+    background: ivory;
+}
+.log_out:hover {
+    transform: translatey(-2px);
+}
