@@ -42,7 +42,7 @@ const path = require('path');
 const distPath = path.join(__dirname, 'SPA/dist/inspector-gadget-spa/browser');
 app.use(express.static(distPath));
 app.get('*', (req,res) =>{
-  res.sendFile(path.join(distPath, 'index.thml'));
+  res.sendFile(path.join(distPath, 'index.html'));
 })
 
 // Catch unauthorized error and create 401
