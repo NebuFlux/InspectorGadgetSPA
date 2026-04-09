@@ -34,7 +34,16 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
+// API routes
 app.use('/api', apiRouter);
+
+// Static file routes from Angular
+const path = require('path');
+const distPath = path.join(__dirname, 'SPA/dist/inspector-gadget-spa/browser');
+app.use(express.static(distPath));
+app.get('*', (req,res) =>{
+  res.sendFile(path.join(distPath, 'index.thml'));
+})
 
 // Catch unauthorized error and create 401
 app.use((err, req, res, next) => {

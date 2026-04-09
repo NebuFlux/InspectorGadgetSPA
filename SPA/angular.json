@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "inspector-gadget-admin": {
+    "inspector-gadget-spa": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -62,10 +62,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "inspector-gadget-admin:build:production"
+              "buildTarget": "inspector-gadget-spa:build:production"
             },
             "development": {
-              "buildTarget": "inspector-gadget-admin:build:development"
+              "buildTarget": "inspector-gadget-spa:build:development"
             }
           },
           "defaultConfiguration": "development"
